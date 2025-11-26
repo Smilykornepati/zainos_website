@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAINO - Interior Design & Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        /* Header - EXACT from Image 1 */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        .get-in-touch {
+            padding: 10px 28px;
+            background: #fff;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .get-in-touch:hover {
+            background: #e0e0e0;
+        }
+
+        /* Hero Section - EXACT from Image 1 */
+        .hero {
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), #222;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            padding-left: 80px;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 85px;
+            font-weight: 300;
+            letter-spacing: 6px;
+            line-height: 1;
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.7;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .play-btn {
+            position: absolute;
+            right: 200px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .play-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .play-btn::after {
+            content: '▶';
+            font-size: 24px;
+            margin-left: 5px;
+        }
+
+        /* Navigation Arrows */
+        .nav-arrows {
+            position: fixed;
+            bottom: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .nav-arrow {
+            width: 50px;
+            height: 50px;
+            background: rgba(100, 100, 100, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 24px;
+            pointer-events: all;
+        }
+
+        .nav-arrow:hover {
+            background: rgba(100, 100, 100, 0.7);
+        }
+
+        /* About Us Section - EXACT from Image 2 */
+        .about {
+            background: #202020;
+            padding: 100px 80px;
+        }
+
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-left img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            background: #333;
+        }
+
+        .about-right {
+            text-align: center;
+        }
+
+        .about-right h2 {
+            font-size: 48px;
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        .about-right p {
+            line-height: 1.8;
+            color: #b8b8b8;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .about-buttons {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Three Grid Section - EXACT from Image 3 */
+        .three-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            height: 400px;
+        }
+
+        .grid-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: #2a2a2a;
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+
+        .grid-item .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .grid-item .overlay h3 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .grid-item .overlay p {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* Experience Section - EXACT from Image 4 */
+        .experience {
+            background: #202020;
+            padding: 100px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .experience-content h2 {
+            font-size: 48px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.2;
+        }
+
+        .experience-content p {
+            line-height: 1.8;
+            color: #b8b8b8;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .experience-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            position: relative;
+        }
+
+        .experience-images .img-box {
+            width: 100%;
+            height: 220px;
+            background: #333;
+        }
+
+        .exp-letter {
+            position: absolute;
+            font-size: 160px;
+            font-weight: 700;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .exp-letter.f {
+            top: -50px;
+            left: -30px;
+        }
+
+        .exp-letter.n {
+            top: 45%;
+            left: 35%;
+            color: #ff0000;
+        }
+
+        .exp-letter.c {
+            bottom: -50px;
+            right: -30px;
+            color: #ffff00;
+        }
+
+        /* Services Grid - EXACT from Image 10 */
+        .services {
+            background: #0a0a0a;
+            padding: 100px 80px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #1a1a1a;
+        }
+
+        .service-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 35px 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 50%, transparent 100%);
+            z-index: 2;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .service-card p {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .service-hover {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px 35px;
+            transition: left 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 3;
+        }
+
+        .service-card:hover .service-hover {
+            left: 0;
+        }
+
+        /* Videos Section - EXACT from Image 6 */
+        .videos {
+            background: #202020;
+            padding: 100px 80px;
+        }
+
+        .videos h2 {
+            font-size: 48px;
+            margin-bottom: 70px;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .video-item {
+            height: 350px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .video-item::after {
+            content: '▶';
+            font-size: 50px;
+            opacity: 0.7;
+        }
+
+        /* Awards Section - EXACT from Image 7 */
+        .awards {
+            background: #0a0a0a;
+            padding: 100px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .awards-content h2 {
+            font-size: 44px;
+            line-height: 1.3;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .awards-content p {
+            line-height: 1.8;
+            color: #b8b8b8;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .awards-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-filled {
+            background: #fff;
+            color: #000;
+            padding: 14px 40px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .btn-filled:hover {
+            background: #e0e0e0;
+        }
+
+        .awards-image {
+            height: 450px;
+            background: #1a1a1a;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: #0a0a0a;
+            padding: 80px 80px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 64px;
+            margin-bottom: 12px;
+            font-weight: 300;
+        }
+
+        .stat-item p {
+            font-size: 12px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Parallax Section - EXACT from Image 8 */
+        .parallax {
+            height: 500px;
+            background: #2a2a2a;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        /* Clients Section - EXACT from Image 9 */
+        .clients {
+            background: #202020;
+            padding: 100px 80px;
+        }
+
+        .clients h2 {
+            font-size: 48px;
+            margin-bottom: 70px;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .clients-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 70px;
+        }
+
+        .clients-image {
+            height: 300px;
+            background: #333;
+        }
+
+        .clients-text p {
+            line-height: 1.8;
+            color: #b8b8b8;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .client-logo {
+            height: 120px;
+            background: #2a2a2a;
+        }
+
+        /* Projects Section - EXACT from Image 10 */
+        .projects-section {
+            background: #0a0a0a;
+            padding: 100px 80px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .project-card {
+            height: 450px;
+            background: #1a1a1a;
+            position: relative;
+        }
+
+        /* Footer - EXACT from Image 11 */
+        footer {
+            background: #0a0a0a;
+            padding: 80px 80px 30px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo p {
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .social-links a:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links ul li a {
+            color: #777;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 13px;
+        }
+
+        .footer-links ul li a:hover {
+            color: #fff;
+        }
+
+        .footer-contact p {
+            margin-bottom: 18px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .newsletter h4 {
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+
+        .newsletter p {
+            color: #777;
+            margin-bottom: 25px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 14px 18px;
+            background: transparent;
+            border: 1px solid #444;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .newsletter button {
+            padding: 14px 30px;
+            background: #fff;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .newsletter button:hover {
+            background: #e0e0e0;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #555;
+            padding-top: 30px;
+            border-top: 1px solid #1a1a1a;
+            font-size: 12px;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp svg {
+            width: 32px;
+            height: 32px;
+            fill: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">ZAINÖS</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="projects.html">Projects</a>
+            <a href="#tiny">Tiny House</a>
+            <a href="#team">Team</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact Us</a>
+            <button class="get-in-touch">Get In Touch</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>INTERIOR<br>DESIGN</h1>
+            <p>Architecture is the masterly, correct, and magnificent play of masses brought together in light. Our eyes are made to see forms in light; light and shade reveal these forms." – Le Corbusier</p>
+        </div>
+        <div class="play-btn"></div>
+    </section>
+
+    <div class="nav-arrows">
+        <div class="nav-arrow">‹</div>
+        <div class="nav-arrow">›</div>
+    </div>
+
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <div class="about-wrapper">
+            <div class="about-left">
+                <img src="" alt="About Image">
+            </div>
+            <div class="about-right">
+                <h2>ABOUT US</h2>
+                <p>Our Milan-based architectural company provides services in fair stand design, showroom design, interior design, urban design, 3D modelling and realistic render, decor plan, planning, restaurant design, complete residential building project.</p>
+                <p>We provide full service with high quality and affordable materials from different countries, with our local team in the country where the design will be made, with our Italian architects and design team, sales team, site team, factory team, and 25 years of experience.</p>
+                <div class="about-buttons">
+                    <button class="btn" onclick="window.location.href='projects.html'">VIEW PROJECTS</button>
+                    <button class="btn" onclick="window.location.href='about.html'">ABOUT US</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Grid Section -->
+    <div class="three-grid">
+        <div class="grid-item">
+            <div class="overlay">
+                <h3>OUR TEAM</h3>
+                <p>Explore our experts</p>
+            </div>
+        </div>
+        <div class="grid-item">
+            <div class="overlay">
+                <h3>PROJECTS</h3>
+                <p>Be inspired by interiors</p>
+            </div>
+        </div>
+        <div class="grid-item">
+            <div class="overlay">
+                <h3>FAIR STAND DESIGN</h3>
+                <p>We choose comfort</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience Section -->
+    <section class="experience">
+        <div class="experience-content">
+            <h2>25 YEARS OF<br>EXPERIENCE</h2>
+            <p>Our Milan-based architectural company provides services in fair stand design, showroom design, interior design, urban design, 3D modelling and realistic render, decor plan, planning, restaurant design, complete residential building project.</p>
+            <p>We provide full service with high quality and affordable materials from different countries, with our local team in the country where the design will be made, with our Italian architects and design team, sales team, site team, factory team, and 25 years of experience.</p>
+            <button class="btn">VIEW All PROJECTS</button>
+        </div>
+        <div class="experience-images">
+            <div class="exp-letter f">F</div>
+            <div class="exp-letter n">N</div>
+            <div class="exp-letter c">C</div>
+            <div class="img-box"></div>
+            <div class="img-box"></div>
+            <div class="img-box"></div>
+            <div class="img-box"></div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <div class="services">
+        <div class="service-card">
+            <div class="service-overlay">
+                <h3>OFFICE DESIGN</h3>
+                <p>Explore our experts</p>
+            </div>
+            <div class="service-hover">
+                <h3>OFFICE DESIGN</h3>
+                <p>While designing the office, your industry and target audience are important factors to consider.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="service-overlay">
+                <h3>INTERIOR DESIGN</h3>
+                <p>Be inspired by interiors</p>
+            </div>
+            <div class="service-hover">
+                <h3>INTERIOR DESIGN</h3>
+                <p>To create architecture is to put in order. Put what in order...</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="service-overlay">
+                <h3>PLANNING</h3>
+                <p>We choose comfort</p>
+            </div>
+            <div class="service-hover">
+                <h3>PLANNING</h3>
+                <p>Once the plan is done, you will spend years in it...</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="service-overlay">
+                <h3>FAIR STAND DESIGN</h3>
+                <p>Professional design</p>
+            </div>
+            <div class="service-hover">
+                <h3>FAIR STAND DESIGN</h3>
+                <p>Fair Stand Design is a sector that requires a lot of attention...</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="service-overlay">
+                <h3>SHOWROOM DESIGN</h3>
+                <p>Stunning showrooms</p>
+            </div>
+            <div class="service-hover">
+                <h3>SHOWROOM DESIGN</h3>
+                <p>While designing the showroom, your design should be good enough...</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="service-overlay">
+                <h3>EXTERIOR DESIGN</h3>
+                <p>Modern architecture</p>
+            </div>
+            <div class="service-hover">
+                <h3>EXTERIOR DESIGN</h3>
+                <p>Before the design is made, our experienced architects ask specific questions...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Videos Section -->
+    <section class="videos">
+        <h2>Our Video</h2>
+        <div class="video-grid">
+            <div class="video-item"></div>
+            <div class="video-item"></div>
+            <div class="video-item"></div>
+            <div class="video-item"></div>
+            <div class="video-item"></div>
+            <div class="video-item"></div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="awards">
+        <div class="awards-content">
+            <h2>ZAINOS INSPIRING AWARD-WINNING PROJECTS</h2>
+            <p>At Zainos, we take immense pride in our commitment to design excellence and innovation. Over the years, our dedication has been recognized and celebrated through a myriad of prestigious awards and accolades. These honors reflect our unwavering pursuit of creativity, our devotion to detail, and our ability to transform visions into awe-inspiring interiors.</p>
+            <div class="awards-buttons">
+                <button class="btn">VIEW PROJECTS</button>
+                <button class="btn-filled">Services</button>
+            </div>
+        </div>
+        <div class="awards-image"></div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="stats">
+            <div class="stat-item">
+                <h3 class="counter" data-target="250">0</h3>
+                <p>SUCCESSFUL PROJECTS</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="500">0</h3>
+                <p>SATISFIED CLIENTS</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="15">0</h3>
+                <p>AWARDS</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parallax Section -->
+    <div class="parallax"></div>
+
+    <!-- Clients Section -->
+    <section class="clients">
+        <h2>Our Clients</h2>
+        <div class="clients-content">
+            <div class="clients-image"></div>
+            <div class="clients-text">
+                <p>At Zainos, we take immense pride in our commitment to design excellence and innovation. Over the years, our dedication has been recognized and celebrated through a myriad of prestigious awards and accolades.</p>
+            </div>
+        </div>
+        <div class="clients-grid">
+            <div class="client-logo"></div>
+            <div class="client-logo"></div>
+            <div class="client-logo"></div>
+            <div class="client-logo"></div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <div class="projects-section">
+        <div class="projects-grid">
+            <div class="project-card"></div>
+            <div class="project-card"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>ZAINO</h3>
+                <p>Be different with our different lines.</p>
+                <div class="social-links">
+                    <a href="#">i</a>
+                    <a href="#">t</a>
+                    <a href="#">y</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>STAY INFORMED</h4>
+                <ul>
+                    <li><a href="#">ABOUT US</a></li>
+                    <li><a href="#">SERVICES</a></li>
+                    <li><a href="#">OUR TEAM</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 style="margin-bottom: 25px; font-size: 14px; font-weight: 500; letter-spacing: 1.5px;">CONTACT</h4>
+                <p>Via Monte Napoleone 8, 20121 Milan, Italy</p>
+                <p>+39 338 203 5855</p>
+                <p>sales@zainos.it</p>
+            </div>
+            <div class="newsletter">
+                <h4>STAY INFORMED</h4>
+                <p>Have a project in mind? Let's Build Something Great Together</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Email">
+                    <button>SUBSCRIBE</button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright © Zainos 2023. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp">
+        <svg viewBox="0 0 32 32"><path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 7.933-2.127c2.42 1.37 5.173 2.127 8.067 2.127 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.333c-2.547 0-5.053-0.727-7.2-2.1l-0.52-0.307-5.173 1.387 1.4-5.187-0.32-0.533c-1.413-2.16-2.187-4.68-2.187-7.26 0-7.36 5.973-13.333 13.333-13.333s13.333 5.973 13.333 13.333c0 7.36-5.973 13.333-13.333 13.333zM23.573 19.547c-0.373-0.187-2.2-1.093-2.547-1.213-0.347-0.133-0.6-0.187-0.853 0.187s-0.973 1.213-1.2 1.467c-0.213 0.253-0.44 0.28-0.813 0.093s-1.587-0.587-3.013-1.867c-1.12-0.987-1.867-2.2-2.093-2.573s-0.027-0.573 0.16-0.76c0.173-0.16 0.373-0.44 0.56-0.653 0.187-0.213 0.24-0.373 0.373-0.613 0.133-0.253 0.067-0.467-0.027-0.653-0.093-0.187-0.853-2.053-1.173-2.8-0.307-0.76-0.627-0.653-0.853-0.667-0.213-0.013-0.467-0.013-0.72-0.013s-0.667 0.093-1.013 0.467c-0.347 0.373-1.333 1.307-1.333 3.173s1.36 3.68 1.547 3.933 2.667 4.067 6.467 5.707c0.907 0.387 1.613 0.627 2.16 0.8 0.907 0.293 1.733 0.253 2.387 0.16 0.733-0.107 2.2-0.907 2.52-1.787 0.307-0.88 0.307-1.627 0.213-1.787-0.093-0.173-0.347-0.267-0.72-0.44z"/></svg>
+    </div>
+
+    <script>
+        // Counter Animation
+        let counterAnimated = false;
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 100;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.ceil(current);
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target + '+';
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        // Scroll event for counter animation
+        window.addEventListener('scroll', () => {
+            if (!counterAnimated) {
+                const statsSection = document.querySelector('.stats-section');
+                const rect = statsSection.getBoundingClientRect();
+                
+                if (rect.top < window.innerHeight * 0.75) {
+                    animateCounters();
+                    counterAnimated = true;
+                }
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Navigation arrows
+        const sections = ['home', 'about'];
+        let currentIndex = 0;
+
+        document.querySelectorAll('.nav-arrow').forEach((arrow, index) => {
+            arrow.addEventListener('click', () => {
+                if (index === 0 && currentIndex > 0) {
+                    currentIndex--;
+                } else if (index === 1 && currentIndex < sections.length - 1) {
+                    currentIndex++;
+                }
+                
+                const target = document.getElementById(sections[currentIndex]);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAIN - Fair Stand Design</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #111;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: rgba(22, 21, 21, 0.8);
+       
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: #aaa;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('assets/HEADLINE_BANNER.jpg');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 100;
+            margin-bottom: 15px;
+            color: white;
+            text-transform: capitalize;
+            letter-spacing: 2px;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: #333;
+            clip-path: polygon(0 70%, 100% 50%, 100% 100%, 0% 100%);
+        }
+
+        /* Fair Stand Section */
+        .fair-stand {
+            padding: 80px 5%;
+            background-color: #222;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .image-card {
+            background: #222;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #333;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .image-card:hover .image-placeholder img {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 80px 80px 30px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo p {
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .social-links a:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links ul li a {
+            color: #777;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 13px;
+        }
+
+        .footer-links ul li a:hover {
+            color: #fff;
+        }
+
+        .footer-contact p {
+            margin-bottom: 18px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .newsletter h4 {
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+
+        .newsletter p {
+            color: #777;
+            margin-bottom: 25px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 14px 18px;
+            background: transparent;
+            border: 1px solid #444;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .newsletter button {
+            padding: 14px 30px;
+            background: #fff;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .newsletter button:hover {
+            background: #e0e0e0;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #555;
+            padding-top: 30px;
+            border-top: 1px solid #1a1a1a;
+            font-size: 12px;
+        }
+        
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 5%;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 8px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .fair-stand {
+                padding: 60px 5%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <img src="https://zainos.it/wp-content/uploads/2023/07/logo.png" alt="ZAIN Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="#">Tiny House</a></li>
+                <li><a href="#">Team</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Fair Stand Design</h1>
+        </div>
+        <div class="wave"></div>
+    </section>
+
+    <!-- Fair Stand Section -->
+    <section class="fair-stand">
+        <div class="image-grid">
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/1.jpg" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/2.jpg" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/3.jpg" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/4.jpg" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/5.jpg" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/6.JPG" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/7.JPG" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/8.JPG" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/9.JPG" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/10.JPG" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/11.JPG" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/12.JPG" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/13.JPG" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/14.JPG" alt="Fair Stand Design">
+                </div>
+            </div>
+            <div class="image-card">
+                <div class="image-placeholder">
+                    <img src="assets/15.jpeg" alt="Fair Stand Design">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>ZAINÖS</h3>
+                <p>Be different with our different lines.</p>
+                <div class="social-links">
+                    <a href="#">i</a>
+                    <a href="#">t</a>
+                    <a href="#">y</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>STAY INFORMED</h4>
+                <ul>
+                    <li><a href="#">ABOUT US</a></li>
+                    <li><a href="#">SERVICES</a></li>
+                    <li><a href="#">OUR TEAM</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 style="margin-bottom: 25px; font-size: 14px; font-weight: 500; letter-spacing: 1.5px;">CONTACT</h4>
+                <p>Via Monte Napoleone 8, 20121 Milan, Italy</p>
+                <p>+39 338 203 5855</p>
+                <p>sales@zainos.it</p>
+            </div>
+            <div class="newsletter">
+                <h4>STAY INFORMED</h4>
+                <p>Have a project in mind? Let's Build Something Great Together</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Email">
+                    <button>SUBSCRIBE</button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright © Zainos 2023. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - ZAIN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #111;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: rgba(22, 21, 21, 0.8);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: #aaa;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://zainos.it/wp-content/uploads/2023/12/image-3-1.webp');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 100;
+            margin-bottom: 15px;
+            color: white;
+            text-transform: capitalize;
+            letter-spacing: 2px;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: #111;
+            clip-path: polygon(0 70%, 100% 50%, 100% 100%, 0% 100%);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 80px 5%;
+            background-color: #111;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .experience-section {
+            background: #111;
+        }
+
+        .experience-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .experience-images {
+            position: relative;
+            height: 500px;
+        }
+
+        .experience-images img {
+            position: absolute;
+            width: 320px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .experience-images img:last-child {
+            top: 0;
+            left: 40px;
+            z-index: 2;
+        }
+
+        .experience-images img:first-child {
+            bottom: 0;
+            right: 40px;
+            z-index: 1;
+        }
+
+        .experience-images img:hover {
+            filter: grayscale(0%);
+        }
+
+        .experience-text h2 {
+            font-size: 56px;
+            font-weight: 300;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .experience-text p {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .btn-view {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view:hover {
+            background: #ddd;
+        }
+
+        .countries-section {
+            padding: 80px 5%;
+            background: #111;
+        }
+
+        .section-europe {
+            background: #111;
+        }
+
+        .section-middle-east {
+            background: #111;
+        }
+
+        .countries-intro {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .countries-intro h2 {
+            font-size: 40px;
+            font-weight: 400;
+            color: #fff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .countries-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .countries-text h2 {
+            font-size: 48px;
+            font-weight: 300;
+            color: #fff;
+            text-transform: capitalize;
+            margin-bottom: 40px;
+        }
+
+        .country-block {
+            margin-bottom: 30px;
+        }
+
+        .country-block h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .country-block p {
+            font-size: 12px;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .countries-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .countries-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Updated styles for countries sections */
+        .countries-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 20px;
+        }
+
+        .country-list {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .country-list strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .country-list-item {
+            margin-bottom: 5px;
+        }
+
+        /* Updated Team Section */
+        .team-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('https://zainos.it/wp-content/uploads/2023/07/banner3.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 5%;
+        }
+
+        .team-section h2 {
+            font-size: 48px;
+            font-weight: 300;
+            color: #fff;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 60px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .team-card {
+            background: rgba(15, 14, 14, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .team-card:hover {
+            background: rgba(28, 28, 28, 0.9);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .team-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: #333;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        .team-card:hover .team-avatar img {
+            filter: grayscale(0%);
+        }
+
+        .team-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .team-card .role {
+            font-size: 14px;
+            font-weight: 500;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .team-card .description {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .team-social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .team-social-links a {
+            color: #999;
+            font-size: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .team-social-links a:hover {
+            color: #fff;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 80px 80px 30px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo p {
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .social-links a:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links ul li a {
+            color: #777;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 13px;
+        }
+
+        .footer-links ul li a:hover {
+            color: #fff;
+        }
+
+        .footer-contact p {
+            margin-bottom: 18px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .newsletter h4 {
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+
+        .newsletter p {
+            color: #777;
+            margin-bottom: 25px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 14px 18px;
+            background: transparent;
+            border: 1px solid #444;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .newsletter button {
+            padding: 14px 30px;
+            background: #fff;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .newsletter button:hover {
+            background: #e0e0e0;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #555;
+            padding-top: 30px;
+            border-top: 1px solid #1a1a1a;
+            font-size: 12px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .experience-content,
+            .countries-content {
+                grid-template-columns: 1fr;
+            }
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 48px;
+            }
+            .experience-text h2 {
+                font-size: 40px;
+            }
+            .countries-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 5%;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 8px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .experience-text h2 {
+                font-size: 40px;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <img src="https://zainos.it/wp-content/uploads/2023/07/logo.png" alt="ZAIN Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="#">Tiny House</a></li>
+                <li><a href="#">Team</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>About Us</h1>
+        </div>
+        <div class="wave"></div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section experience-section">
+        <div class="container">
+            <div class="experience-content">
+                <div class="experience-images">
+                    <img src="https://zainos.it/wp-content/uploads/2023/12/HJKHJKHJKHJK-1-1-1-1.webp" alt="Team member">
+                    <img src="https://zainos.it/wp-content/uploads/2025/11/A.jpeg" alt="Team member">
+                </div>
+                <div class="experience-text">
+                    <h2>25 Years Of<br>Experience</h2>
+                    <p>Our Milan-based architecture company provides services in exhibition stand design, showroom design, interior design, urban design, 3D modeling and realistic rendering, decor planning, restaurant design, and complete residential building projects.</p>
+                    <p>We provide full service with quality and affordable materials from different countries, our local team in the country of design, our Italian architect and design team, our sales team, our construction site team, our factory team, and our 25 years of experience.</p>
+                    <a href="projects.html" class="btn-view">VIEW All PROJECTS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Europe Section -->
+    <section class="countries-section section-europe">
+        <div class="container">
+            <div class="countries-intro">
+                <h2>Central countries we serve</h2>
+            </div>
+            <div class="countries-content">
+                <div class="countries-text">
+                    <h2>Europe</h2>
+                    <div class="countries-grid">
+                        <div class="country-list">
+                            <div class="country-list-item"><strong>Italy:</strong> Milan, Rome, Florence, Venice, Naples</div>
+                            <div class="country-list-item"><strong>Germany:</strong> Berlin, Munich, Hamburg, Frankfurt, Cologne</div>
+                            <div class="country-list-item"><strong>France:</strong> Paris, Lyon, Marseille, Nice, Bordeaux</div>
+                            <div class="country-list-item"><strong>Monaco:</strong> Montecarlo</div>
+                            <div class="country-list-item"><strong>United Kingdom:</strong> London, Manchester, Edinburgh, Birmingham, Liverpool</div>
+                            <div class="country-list-item"><strong>Spain:</strong> Madrid, Barcelona, Valencia, Seville, Bilbao</div>
+                        </div>
+                        <div class="country-list">
+                            <div class="country-list-item"><strong>Netherlands:</strong> Amsterdam, Rotterdam, Utrecht, The Hague, Eindhoven</div>
+                            <div class="country-list-item"><strong>Greece:</strong> Thessaloniki, Heraklion, Rhodes, Santorini</div>
+                            <div class="country-list-item"><strong>Sweden:</strong> Stockholm, Gothenburg, Malmö, Uppsala, Linkoping</div>
+                            <div class="country-list-item"><strong>Switzerland:</strong> Zurich, Geneva, Basel, Bern, Lausanne</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="countries-image">
+                    <img src="https://zainos.it/wp-content/uploads/2025/11/B.jpg" alt="Exhibition">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Middle East Section -->
+    <section class="countries-section section-middle-east">
+        <div class="container">
+            <div class="countries-content">
+                <div class="countries-image">
+                    <img src="https://zainos.it/wp-content/uploads/2025/11/C.jpg" alt="Exhibition Middle East">
+                </div>
+                <div class="countries-text">
+                    <h2>Middle East</h2>
+                    <div class="countries-grid">
+                        <div class="country-list">
+                            <div class="country-list-item"><strong>United Arab Emirates:</strong> Dubai, Abu Dhabi, Sharjah, Al Ain, Ras Al Khaimah</div>
+                            <div class="country-list-item"><strong>Saudi Arabia:</strong> Riyadh, Jeddah</div>
+                            <div class="country-list-item"><strong>Qatar:</strong> Doha</div>
+                        </div>
+                        <div class="country-list">
+                            <div class="country-list-item"><strong>Turkey:</strong> Istanbul, Ankara, Izmir, Antalya, Bursa</div>
+                            <div class="country-list-item"><strong>Jordan:</strong> Amman, Aqaba, Petra, Jerash, Madaba</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <h2>Creative Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://zainos.it/wp-content/uploads/2023/07/Zainos-Zeynel-Abidin-Tokgoz.png" alt="Zeynel Abidin Tokgöz">
+                    </div>
+                    <h3>Zeynel Abidin Tokgöz</h3>
+                    <div class="role">Co-Founder</div>
+                    <div class="description">Interior Architect and Environmental Designer</div>
+                    <div class="social-links">
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"/></svg></a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://zainos.it/wp-content/uploads/2023/07/Zainos-Vincenzo-Ruggiero.png" alt="Vincenzo Ruggiero">
+                    </div>
+                    <h3>Vincenzo Ruggiero</h3>
+                    <div class="role">Sales Manager</div>
+                    <div class="description">Sales and Marketing Specialist</div>
+                    <div class="social-links">
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"/></svg></a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://zainos.it/wp-content/uploads/2023/12/HJKHJKHJKHJK-1-1-1-1.webp" alt="Massimiliano Di Leva">
+                    </div>
+                    <h3>Massimiliano Di Leva</h3>
+                    <div class="role">Electronics Engineer</div>
+                    <div class="description">Site Chief</div>
+                    <div class="social-links">
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"/></svg></a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://zainos.it/wp-content/uploads/2023/07/Zainos-Chiara-Ambrosino.png" alt="Chiara Ambrosino">
+                    </div>
+                    <h3>Chiara Ambrosino</h3>
+                    <div class="role">Sales Manager</div>
+                    <div class="description">Sales and Marketing Specialist</div>
+                    <div class="social-links">
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"/></svg></a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://zainos.it/wp-content/uploads/2025/11/D.jpg" alt="Beratcan Erler">
+                    </div>
+                    <h3>Beratcan Erler</h3>
+                    <div class="role">Engineer</div>
+                    <div class="description">Area Manager</div>
+                    <div class="social-links">
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"/></svg></a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://zainos.it/wp-content/uploads/2025/11/E.jpg" alt="Berk Tahmazoglu">
+                    </div>
+                    <h3>Berk Tahmazoglu</h3>
+                    <div class="role">Architect</div>
+                    <div class="description">Manager of Designer Team</div>
+                    <div class="social-links">
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"/></svg></a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://zainos.it/wp-content/uploads/2023/07/Zainos-Team-Martina-Milazzo.png" alt="Martina Milazzo">
+                    </div>
+                    <h3>Martina Milazzo</h3>
+                    <div class="role">Architect</div>
+                    <div class="description">Exterior Design Consultant</div>
+                    <div class="social-links">
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"/></svg></a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://zainos.it/wp-content/uploads/2023/07/Zainos-Team-Nuvi-Guler.png" alt="Nüvi Güler">
+                    </div>
+                    <h3>Nüvi Güler</h3>
+                    <div class="role">Graphic Designer</div>
+                    <div class="description">Graphic Manager of the Company and Customers</div>
+                    <div class="social-links">
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                        <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-btn">
+        <svg viewBox="0 0 32 32" fill="white" width="32" height="32">
+            <path d="M16.002 0h-.004C7.162 0 0 7.162 0 16c0 3.508 1.135 6.754 3.057 9.387L1.05 30.95l5.75-1.968C9.284 30.814 12.526 32 16.002 32 24.838 32 32 24.838 32 16S24.838 0 16.002 0zm9.45 22.684c-.39 1.098-1.933 2.014-3.16 2.277-.842.178-1.938.322-5.633-1.21-4.735-1.963-7.783-6.77-8.018-7.08-.23-.31-1.89-2.515-1.89-4.797 0-2.28 1.197-3.402 1.622-3.867.425-.465.928-.582 1.238-.582.31 0 .62.003.892.015.285.014.668-.108.045 1.036-.16.295-.652 1.595-.793 1.92-.14.324-.233.556-.535.892-.302.337-.635.755-.905 1.012-.302.29-.616.604-.265 1.188.352.584 1.563 2.578 3.357 4.175 2.306 2.053 4.246 2.692 4.848 2.996.602.305.953.254 1.305-.153.352-.406 1.508-1.762 1.91-2.367.402-.605.805-.505 1.357-.302.553.203 3.51 1.657 4.112 1.96.603.304.005.505.954 1.164.347.39.492.856.302 1.362z"/>
+        </svg>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>ZAINÖS</h3>
+                <p>Be different with our different lines.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>STAY INFORMED</h4>
+                <ul>
+                    <li><a href="#">ABOUT US</a></li>
+                    <li><a href="#">SERVICES</a></li>
+                    <li><a href="#">OUR TEAM</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 style="margin-bottom: 25px; font-size: 14px; font-weight: 500; letter-spacing: 1.5px;">CONTACT</h4>
+                <p>Via Monte Napoleone 8, 20121 Milan, Italy</p>
+                <p>+39 338 203 5855</p>
+                <p>sales@zainos.it</p>
+            </div>
+            <div class="newsletter">
+                <h4>STAY INFORMED</h4>
+                <p>Have a project in mind? Let's Build Something Great Together</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Email">
+                    <button>SUBSCRIBE</button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright © Zainos 2023. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
